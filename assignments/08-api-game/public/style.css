@@ -1,0 +1,109 @@
+
+h1, h2 {
+    color: #fefae0;
+    text-align: center;
+}
+
+h3 {
+    color: #fefae0;
+}
+
+p, label {
+    color: #fefae0;
+}
+
+input {
+    float: left;
+    display: block;
+}
+
+label {
+    display: block;
+}
+
+.tileDiv {
+    background-color: #606c38;
+    border-radius: 10px;
+    margin: 10px;
+    padding: 10px;
+}
+
+.tileName {
+    margin: 0;
+}
+
+#attribution {
+    color: #606c38;
+    text-align: center;
+}
+
+#tileArrayDiv {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+}
+
+table {
+    border-collapse: collapse;
+    table-layout: fixed;
+    margin: 10px auto;
+    width: 90%;
+}
+
+th {
+    color: #dda15e;
+    border-bottom: 3px solid #606c38;
+}
+
+td {
+    border-bottom: 1px solid #606c38;
+}
+
+th, td {
+    color: #fefae0;
+    text-align: left;
+    padding: 0.6em;
+}
+
+button, input {
+    background-color: #fefae0;
+    color: #bc6c25;
+    border-radius: 5px;
+    border-width: 0;
+    line-height: 20px;
+    padding: 1px 6px;
+    display: inline-block;
+}
+
+
+button, input[type=submit] {
+    color: #bc6c25;
+    cursor: pointer;
+    display: inline-block;
+    list-style: none;
+    margin-left: 10px;
+    padding-right: 6px;
+    padding-left: 6px;
+    text-align: center;
+    transition: all 200ms;
+    vertical-align: baseline;
+    touch-action: manipulation;
+}
+
+input[type=text] {
+    margin: 0;
+
+}
+
+input[type=number]::-webkit-inner-spin-button,
+input[type=number]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+input[type=number] {
+    -moz-appearance: textfield;
+}
+
+input[type=number] :hover {
+    outline: #bc6c25;
+}

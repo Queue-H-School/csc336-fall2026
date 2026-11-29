@@ -20,26 +20,38 @@ console.log("Connected to MongoDB");
 let database = client.db("csc336");
 let scoreboard = database.collection("08-api-game");
 
-app.get("/categories", async (req, res) => {
-    let categories = await fetch(BASE_URL + "/api_category.php");
-    res.send(JSON.stringify(await categories.json()));
-});
-
 async function getScoreboard() {
     let cursor = scoreboard.find({});
     return await cursor.toArray();
 }
 
+app.get("/categories", async (req, res) => {
+    let categories = await fetch(BASE_URL + "/api_category.php");
+    res.send(JSON.stringify(await categories.json()));
+});
+
+app.post("/questions", async (req, res) => {
+    let topicID = req.body.id;
+    let num = req.body.num;
+    let difficulty = req.body.difficulty;
+
+    let queryURL = BASE_URL + `/api.php?amount=${num}&category=${topicID}`;
+    if (difficulty.length > 0) {
+        queryURL += `&difficulty=${difficulty}`;
+    }
+
+    let question = await fetch(queryURL);
+    res.send(JSON.stringify(await question.json()));
+})
+
 // create
 app.post("/scoreboard", async (req, res) => {
-    console.log(req.body);
     let newUser = {
         name: req.body.name,
-        categoriesPlayed: {},
+        categoriesPlayed: [],
         numCorrect: 0,
         numIncorrect: 0,
-        totalQuestions: 0,
-        bestCategory: ""
+        score: 0,
     };
 
     // add to db
@@ -51,24 +63,35 @@ app.post("/scoreboard", async (req, res) => {
 });
 
 // read
-app.get("/api/scoreboard", async (req, res) => {
+app.get("/scoreboard", async (req, res) => {
     // return updated list
     let updatedScoreboard = await getScoreboard();
-    res.json(updatedScoreboard);
+    res.send(JSON.stringify(updatedScoreboard));
 });
 
 // update
 app.put("/scoreboard/:name", async (req, res) => {
-    let name = new ObjectId(req.body.name);
 
-    // update category field
-    await todos.updateOne({_name: name}, {$set: {text: req.body.text}});
+    let replacementUser = {
+        name: req.body.name,
+        categoriesPlayed: req.body.categoriesPlayed,
+        numCorrect: req.body.numCorrect,
+        numIncorrect: req.body.numIncorrect,
+        score: req.body.score,
+    };
+    let filter = {name: req.body.name};
+
+    // replace
+    let result = await scoreboard.replaceOne(filter, replacementUser);
 
     // return updated list
     let updatedScoreboard = await getScoreboard();
-    res.json(updatedScoreboard);
+    res.send(JSON.stringify(updatedScoreboard));
 });
 
+// no need for delete
+
+// start
 app.listen(port, () => {
     console.log("Express server started on port", port);
 });
