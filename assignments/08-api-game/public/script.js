@@ -25,7 +25,7 @@ function fischerYatesShuffle(arr) {
     return arr;
 }
 
-// decode html entities in questions and answers
+// decode html entities in questions and answers (didn't see the note about innerHTML until 11/30)
 // Source - https://stackoverflow.com/a/7394787
 // Posted by Rob W, modified by community. See post 'Timeline' for change history
 // Retrieved 2026-11-24, License - CC BY-SA 3.0
@@ -350,7 +350,6 @@ async function summaryScreen() {
             score: user.score,
             bestCategory: sortByScore(user.categoriesPlayed)[0].name // if there's a tie, i don't care
         }
-        console.log(displayUser);
         displayBoard.push(displayUser);
     }
     displayBoard = sortByScore(displayBoard);
