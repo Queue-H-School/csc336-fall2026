@@ -136,8 +136,11 @@ async function getQuestions(topicID) {
     // clear screen
     mainDiv.innerHTML = "";
 
+    let questionsPropertiesDiv = mainDiv.appendChild(document.createElement("div"));
+    questionsPropertiesDiv.id = "questionsPropertiesDiv";
+
     // ask difficulty and number of question
-    let questionPropertiesForm = mainDiv.appendChild(document.createElement("form"));
+    let questionPropertiesForm = questionsPropertiesDiv.appendChild(document.createElement("form"));
     questionPropertiesForm.id = "questionPropertiesForm";
 
     // difficulty radios
@@ -157,9 +160,9 @@ async function getQuestions(topicID) {
     }
 
     // number of question input
-    let numberQuestion = questionPropertiesForm.appendChild(document.createElement("p"));
-    numberQuestion.classList.add("questionPropertiesLabel");
-    numberQuestion.innerHTML = "Choose number of questions (between 1 and 10):";
+    let numberLabel = questionPropertiesForm.appendChild(document.createElement("p"));
+    numberLabel.classList.add("questionPropertiesLabel");
+    numberLabel.innerHTML = "Choose number of questions (between 1 and 10):";
 
     let numberQuestionInput = questionPropertiesForm.appendChild(document.createElement("input"));
     numberQuestionInput.id = "numberQuestionInput";
@@ -172,10 +175,10 @@ async function getQuestions(topicID) {
     // submit button
     let submit = questionPropertiesForm.appendChild(document.createElement("input"));
     submit.type = "submit";
-    submit.id = "questionSubmit";
+    submit.id = "questionPropertiesSubmit";
     submit.value = "Submit";
 
-    submit.addEventListener("click", async e => {
+    questionPropertiesForm.addEventListener("submit", async e => {
         e.preventDefault();
 
         let difficulty = DEFAULT_DIFFICULTY;
@@ -245,13 +248,16 @@ async function generateQuestions(questions, qNum, qTotal) {
         createCategories();
     })
 
+    let questionDiv = mainDiv.appendChild(document.createElement("div"));
+    questionDiv.id = "questionDiv";
+
     // question title
-    let qTitle = mainDiv.appendChild(document.createElement("h3"));
+    let qTitle = questionDiv.appendChild(document.createElement("h3"));
     qTitle.id = "qTitle";
     qTitle.innerText = `Question ${qNum} of ${qTotal}`;
 
     // question text
-    let qText = mainDiv.appendChild(document.createElement("p"));
+    let qText = questionDiv.appendChild(document.createElement("p"));
     qText.id = "questionText";
     qText.innerText = decodeHtml(question.question);
 
@@ -261,7 +267,7 @@ async function generateQuestions(questions, qNum, qTotal) {
     optionArr = fischerYatesShuffle(optionArr);
 
     // create form
-    let optionForm = mainDiv.appendChild(document.createElement("form"));
+    let optionForm = questionDiv.appendChild(document.createElement("form"));
     optionForm.id = "optionForm";
 
     // add option array to form
@@ -285,7 +291,7 @@ async function generateQuestions(questions, qNum, qTotal) {
     submit.id = "questionSubmit";
     submit.value = "Submit";
 
-    submit.addEventListener("click", async e => {
+    optionForm.addEventListener("submit", async e => {
         e.preventDefault();
         // check correct answer
         let correctAnswer = document.getElementById("correctAnswer");
@@ -333,7 +339,8 @@ async function summaryScreen() {
 
     // subtitle
     let summarySubtitle = mainDiv.appendChild(document.createElement("h3"));
-    summarySubtitle.innerHTML = `Scoreboard`;
+    summarySubtitle.id = "scoreboardSubtitle";
+    summarySubtitle.innerHTML = "Scoreboard";
 
     // display scoreboard
     let displayBoard = [];
@@ -370,6 +377,7 @@ async function summaryScreen() {
 
     // play again
     let againButton = mainDiv.appendChild(document.createElement("button"));
+    againButton.id = "playAgain"
     againButton.innerHTML = "Play Again";
     againButton.addEventListener("click", async e => {
         e.preventDefault();

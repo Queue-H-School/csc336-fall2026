@@ -17,10 +17,6 @@ input {
     display: block;
 }
 
-label {
-    display: block;
-}
-
 .tileDiv {
     background-color: #606c38;
     border-radius: 10px;
@@ -32,6 +28,14 @@ label {
     margin: 0;
 }
 
+#questionsPropertiesDiv {
+    display: block;
+}
+
+#mainDiv {
+    margin: 10px;
+}
+
 #attribution {
     color: #606c38;
     text-align: center;
@@ -40,6 +44,40 @@ label {
 #tileArrayDiv {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+}
+
+#nameFormDiv {
+    margin-left: 15px;
+}
+
+#nameInputDiv {
+    margin-top: 5px;
+}
+
+#questionDiv {
+    margin-bottom: 10px;
+}
+
+#scoreboardSubtitle {
+    margin-left: 2em;
+}
+
+#playAgain {
+    margin-left: 2em;
+    margin-top: 15px;
+}
+
+form {
+    display: block;
+}
+
+label {
+    display: block;
+}
+
+#questionSubmit, #backButton {
+    margin-top: 15px;
+    margin-left: 0;
 }
 
 table {
@@ -65,20 +103,20 @@ th, td {
 }
 
 button, input {
-    background-color: #fefae0;
-    color: #bc6c25;
+    background-color: #606c38;
+    color: #fefae0;
     border-radius: 5px;
     border-width: 0;
     line-height: 20px;
     padding: 1px 6px;
-    display: inline-block;
+    display: block;
 }
 
 
 button, input[type=submit] {
-    color: #bc6c25;
+    color: #fefae0;
     cursor: pointer;
-    display: inline-block;
+    display: block;
     list-style: none;
     margin-left: 10px;
     padding-right: 6px;
@@ -94,16 +132,10 @@ input[type=text] {
 
 }
 
-input[type=number]::-webkit-inner-spin-button,
-input[type=number]::-webkit-outer-spin-button {
-    -webkit-appearance: none;
-    margin: 0;
-}
-
 input[type=number] {
     -moz-appearance: textfield;
 }
 
 input[type=number] :hover {
-    outline: #bc6c25;
+    outline: #283618;
 }
