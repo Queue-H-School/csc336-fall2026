@@ -323,6 +323,7 @@ async function summaryScreen() {
 
     // add category to user object
     addCategory();
+    console.log(user)
 
     // update user
     let scoreReq = await fetch("/scoreboard/" + user.name, {
@@ -344,13 +345,23 @@ async function summaryScreen() {
 
     // display scoreboard
     let displayBoard = [];
+    console.log(user.categoriesPlayed)
     for (let user of scoreboard) {
-        let displayUser = {
-            name: user.name,
-            score: user.score,
-            bestCategory: sortByScore(user.categoriesPlayed)[0].name // if there's a tie, i don't care
+        let catList = sortByScore(user.categoriesPlayed);
+        let bestCat = "None";
+
+        // if empty user???
+        if (catList[0]) {
+            bestCat = catList[0].name; // if there's a tie, i don't care
+
+            console.log(catList)
+            let displayUser = {
+                name: user.name,
+                score: user.score,
+                bestCategory: bestCat
+            }
+            displayBoard.push(displayUser);
         }
-        displayBoard.push(displayUser);
     }
     displayBoard = sortByScore(displayBoard);
 
@@ -382,8 +393,6 @@ async function summaryScreen() {
         e.preventDefault();
         createCategories();
     })
-
-
 }
 
 
