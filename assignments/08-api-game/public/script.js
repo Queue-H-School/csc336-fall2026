@@ -66,6 +66,7 @@ function addCategory() {
     user.numCorrect += currCategory.numCorrect;
     user.numIncorrect += currCategory.numIncorrect;
     user.score += currCategory.score;
+
 }
 
 // on form submit, move to category selection and create new user
@@ -319,11 +320,9 @@ async function generateQuestions(questions, qNum, qTotal) {
 }
 
 async function summaryScreen() {
-    mainDiv.innerHTML = "";
 
     // add category to user object
     addCategory();
-    console.log(user)
 
     // update user
     let scoreReq = await fetch("/scoreboard/" + user.name, {
@@ -333,6 +332,9 @@ async function summaryScreen() {
     });
     // returns updated scoreboard
     let scoreboard = await scoreReq.json();
+
+    mainDiv.innerHTML = "";
+
 
     // title
     let summaryTitle = mainDiv.appendChild(document.createElement("h2"));
@@ -345,7 +347,6 @@ async function summaryScreen() {
 
     // display scoreboard
     let displayBoard = [];
-    console.log(user.categoriesPlayed)
     for (let user of scoreboard) {
         let catList = sortByScore(user.categoriesPlayed);
         let bestCat = "None";
@@ -354,7 +355,6 @@ async function summaryScreen() {
         if (catList[0]) {
             bestCat = catList[0].name; // if there's a tie, i don't care
 
-            console.log(catList)
             let displayUser = {
                 name: user.name,
                 score: user.score,

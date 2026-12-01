@@ -57,9 +57,7 @@ app.post("/scoreboard", async (req, res) => {
     // add to db
     await scoreboard.insertOne(newUser);
 
-    // return updated list
-    let updatedScoreboard = await getScoreboard();
-    res.json(updatedScoreboard);
+    return newUser;
 });
 
 // read
