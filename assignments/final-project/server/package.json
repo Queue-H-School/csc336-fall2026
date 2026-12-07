@@ -1,0 +1,17 @@
+{
+  "name": "csc336-fall2026-finalproject",
+  "version": "1.0.0",
+  "description": "",
+  "license": "ISC",
+  "author": "Quinn",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "mongodb": "^7.10.0",
+    "node-pandoc": "^0.3.0"
+  }
+}
