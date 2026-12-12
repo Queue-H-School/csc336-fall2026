@@ -1,5 +1,10 @@
-import {useState} from 'react'
-import {useEffect} from 'react'
+import {useState, useEffect} from 'react'
+import EpisodeList from './EpisodeTile.jsx'
+import Header from './Header.jsx'
+
+import '@fontsource-variable/nunito';
+import "./App.css"
+
 
 function App() {
     const [episodes, setEpisodes] = useState([]);
@@ -10,35 +15,19 @@ function App() {
 
     async function loadEpisodes() {
         let res = await fetch("/lwt-episodes");
-        let episodes = await res.json();
-        console.log(episodes);
-        setEpisodes(episodes);
+        let epArr = await res.json();
+        epArr = epArr.sort((a, b) => b.rating - a.rating);
+        setEpisodes(epArr);
     }
-
-
-    function getSubtitle(name) {
-        if (name.indexOf(',') !== -1) {
-            let title = name.substring(0, name.indexOf(','));
-            let subtitle = name.substring(name.indexOf(',') + 2);
-            subtitle = subtitle.replace(",", " and")
-            subtitle = subtitle.substring(0, 1).toUpperCase() + subtitle.substring(1);
-            return [title, subtitle];
-        }
-        return [name]
-    }
-
 
     return (
         <>
-            {episodes.map(e => (<div class="episodeDiv">
-                <h3>{getSubtitle(e.name)[0]}</h3>
-                <p>{getSubtitle(e.name)[1]}</p>
-                <p>{e.summary ? e.summary.substring(3, e.summary.length - 4) : ""}</p>
-                <p>{e.airdate}</p>
-                <p>{e.rating.average}</p>
-            </div>))}
+            <Header/>
+            <div id="mainContentDiv">
+                {episodes.map(e => (<EpisodeList episode={e}></EpisodeList>))}
+            </div>
         </>
-    );
+    )
 }
 
 export default App;
