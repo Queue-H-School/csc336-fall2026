@@ -1,38 +1,21 @@
-import {useState, useEffect, useContext} from "react";
-import {UserContext} from "./User.jsx";
+import {useRef} from "react";
 
-function Rating({episode}) {
-    const [rating, setRating] = useState(-1);
-    const user = useContext(UserContext);
+function Rating({submitRating, userRating}) {
+    // to make it easier to grab it from the dom later
+    const inputRef = useRef(null);
 
-
-    async function submitRating(e) {
-        loadRating()
+    async function getRating(e) {
+        return inputRef.current.valueAsNumber;
     }
-
-    async function loadRating() {
-        console.log("context at rating:" + user)
-        let userRating = document.getElementById(`${episode.id}RatingInput`).value;
-        let res = await fetch(`lwt-users/${user.name}/${episode.id}`, {
-            method: "POST",
-            body: JSON.stringify({rating: userRating}),
-            headers: {
-                "Content-Type": "application/json"
-            }
-        });
-        res = await res.json();
-        setRating(res);
-    }
-
 
     return (
         <>
             <div className="epRatingDiv inputDiv">
                 <p>Your Rating:</p>
-                <input type="number" id={`${episode.id}RatingInput`} className="userRatingInput" min="0" max="10"
-                       placeholder={Math.floor(episode.rating)}></input>
+                <input ref={inputRef} type="number" className="userRatingInput" min="0" max="10"
+                       placeholder={userRating}/>
                 <p>out of 10</p>
-                <button onClick={submitRating}>Submit</button>
+                <button onClick={() => submitRating(getRating())}>Submit</button>
             </div>
         </>
     );

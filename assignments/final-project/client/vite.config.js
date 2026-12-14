@@ -9,5 +9,7 @@ export default defineConfig({
         outDir: "../server/public",
         // Delete the old build before writing the new one
         emptyOutDir: true,
+        sourcemap: "inline",
+        minify: false,
     },
 })

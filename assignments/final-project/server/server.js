@@ -2,6 +2,8 @@ import express from "express";
 import "dotenv/config"
 import {MongoClient} from "mongodb";
 
+const LWT_ID = "263"; // tvmaze show id
+
 const app = express();
 const port = process.env.PORT || 3000;
 
@@ -19,7 +21,7 @@ app.use(express.static("public"))
 app.use(express.json());
 
 // fetch data
-app.get("/lwt-episodes", async (req, res) => {
+app.get("/api/lwt-episodes", async (req, res) => {
     console.log("Fetching data from MongoDB...\n");
 
     // download episode data from db
@@ -27,9 +29,16 @@ app.get("/lwt-episodes", async (req, res) => {
     res.json(await cursor.toArray());
 });
 
+app.get("/api/lwt-seasons", async (req, res) => {
+    console.log("Fetching season data from TV Maze...\n");
+    let seasons = await fetch(`https://api.tvmaze.com/shows/${LWT_ID}/seasons`);
+    res.json(await seasons.json());
+
+})
+
 // add user
-app.put("/lwt-users/:name", async (req, res) => {
-    console.log("Updating user...\n");
+app.put("/api/lwt-users/:name", async (req, res) => {
+    console.log(`\nLogging in ${req.params.name}...`);
 
     let user;
     let cursor = lwt_users.find({name: req.params.name});
@@ -41,7 +50,7 @@ app.put("/lwt-users/:name", async (req, res) => {
         // create new user
         user = {
             name: req.params.name,
-            episodesRanked: [],
+            episodes_ranked: [],
         };
 
         user = await lwt_users.insertOne(user);
@@ -50,14 +59,20 @@ app.put("/lwt-users/:name", async (req, res) => {
 });
 
 // add episode rating
-app.post("/lwt-users/:name/:episode", async (req, res) => {
-    let cursor = lwt_users.find({name: req.params.name});
-    let user = await lwt_users.updateOne(cursor, {
-        $push:
-            {episode: [req.params.episode], rating: Number(req.body.rating)}
+// this doesn't work immediately after "logging in" i think its a timeout thing, but i don't really knows
+app.post("/api/lwt-users/:name/:episode", async (req, res) => {
+    console.log(`Adding rating...`);
+    let user = await lwt_users.updateOne({"name": req.params.name}, {
+        $push: {"episodes_ranked": {"ep_id": req.params.episode, "rating": req.body.rating, "datetime": Date.now()}}
     });
-    res.json(user);
-})
+    res.json(await user);
+});
+
+// Any URL that isn't a file in public/ or one of the routes above gets index.html,
+// so React Router can decide what to show.
+app.get("/{*splat}", (req, res) => {
+    res.sendFile("index.html", {root: "public"});
+});
 
 app.listen(port);
 console.log(`Server started on port 3000\n`);

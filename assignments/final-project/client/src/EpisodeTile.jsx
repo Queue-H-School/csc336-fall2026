@@ -1,11 +1,30 @@
 import {useState, useEffect, useContext} from "react";
 import Rating from './Rating.jsx'
-import {UserContext} from "./User.jsx";
 
 let dateFormat = new Intl.DateTimeFormat('en-GB', {year: 'numeric', month: 'long', day: 'numeric'});
 
-function EpisodeTile({episode}) {
-    const user = useContext(UserContext);
+function EpisodeTile({episode, user}) {
+
+    async function saveRating(rating) {
+        rating = await rating; // not 100% sure why I have to await this--took me forever to figure out but
+        let u = await fetch(`lwt-users/${user.name}/${episode.ep_id}`, {
+            method: "POST",
+            body: JSON.stringify({rating: rating}),
+            headers: {
+                "Content-Type": "application/json"
+            }
+        });
+        return await u.json();
+    }
+
+    // if user has already rated the episode, then it will show up in the placeholder
+    // question marks keep the statement null-safe
+    let userRating = user?.episodes_ranked?.filter(ep => Number(ep.ep_id) === episode.ep_id);
+    if (!userRating || userRating.length === 0) {
+        userRating = "";
+    } else {
+        userRating = userRating[0].rating;
+    }
 
     return (
         <>
@@ -18,7 +37,10 @@ function EpisodeTile({episode}) {
 
                 <p>{`TV Maze Rating: ${episode.rating}/10`}</p>
 
-                <Rating user={user} episode={episode}></Rating>
+                <Rating submitRating={saveRating}
+                    // the ?. returns undefined if the reference is null
+                    // ?? returns (in this case) "" if the whole statement returns undef
+                        userRating={userRating}></Rating>
             </div>
         </>
     );
