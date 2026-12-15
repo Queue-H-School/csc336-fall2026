@@ -1,5 +1,4 @@
 import {useEffect, useState} from 'react'
-import {useNavigate} from "react-router";
 import EpisodeTile from './EpisodeTile.jsx'
 import Header from './Header.jsx'
 import User from "./User.jsx";
@@ -9,10 +8,9 @@ import '@fontsource-variable/nunito';
 import "../App.css"
 
 
-function App() {
+function App({userChanged}) {
     const [episodes, setEpisodes] = useState([]);
     const [user, setUser] = useState("");
-    const navigate = useNavigate();
 
     useEffect(() => {
         loadEpisodes();
@@ -33,7 +31,8 @@ function App() {
             }
         });
         setUser(await res.json());
-        navigate(`/ratings/${name}`);
+        // pass user up to main.jsx
+        userChanged(name);
     }
 
     async function loadSeasons() {

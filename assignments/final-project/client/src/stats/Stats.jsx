@@ -1,12 +1,33 @@
-import {useParams} from "react-router";
-import User from "./User.jsx";
+import Chart from "./Chart.jsx";
+import {useState, useEffect} from "react";
 
-function Stats() {
-    let {user} = useParams();
+function Stats({name}) {
+    const [tvMazeData, setTvMazeData] = useState();
+    const [userData, setUserData] = useState();
+
+    useEffect(() => {
+        getTvMazeData();
+        getUserData();
+    }, []);
+
+    async function getTvMazeData() {
+        let data = await fetch("/api/lwt-episodes");
+        data = await data.json();
+        console.log("tv maze", data)
+        setTvMazeData(data);
+    }
+
+    async function getUserData() {
+        let data = await fetch("/api/lwt-users/" + name);
+        data = await data.json();
+        console.log("user data", data);
+        setUserData(data.episodes_ranked);
+    }
 
     return (
         <>
-            <User name={user}></User>
+            <p>{name}'s Last Week Tonight Ratings</p>
+            <Chart tvMazeData={tvMazeData} userData={userData}></Chart>
         </>
     );
 }

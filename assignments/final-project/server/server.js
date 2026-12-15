@@ -22,23 +22,20 @@ app.use(express.json());
 
 // fetch data
 app.get("/api/lwt-episodes", async (req, res) => {
-    console.log("Fetching data from MongoDB...\n");
-
     // download episode data from db
     let cursor = lwt_rankings.find({});
     res.json(await cursor.toArray());
+    console.log("Episode data fetched from MongoDB\n")
 });
 
 app.get("/api/lwt-seasons", async (req, res) => {
-    console.log("Fetching season data from TV Maze...\n");
     let seasons = await fetch(`https://api.tvmaze.com/shows/${LWT_ID}/seasons`);
     res.json(await seasons.json());
-
+    console.log("Season data fetched from TV Maze\n");
 })
 
 // add user
 app.put("/api/lwt-users/:name", async (req, res) => {
-    console.log(`\nLogging in ${req.params.name}...`);
 
     let user;
     let cursor = lwt_users.find({name: req.params.name});
@@ -56,14 +53,31 @@ app.put("/api/lwt-users/:name", async (req, res) => {
         user = await lwt_users.insertOne(user);
     }
     res.json(user);
+    console.log(`${req.params.name} logged in.\n`);
 });
+
+app.get("/api/lwt-users/:name", async (req, res) => {
+    console.log(req.params.name);
+    let cursor = lwt_users.find({name: req.params.name});
+    cursor = await cursor.toArray();
+    console.log(cursor)
+    res.json(cursor[0]);
+})
 
 // add episode rating
 // this doesn't work immediately after "logging in" i think its a timeout thing, but i don't really knows
 app.post("/api/lwt-users/:name/:episode", async (req, res) => {
-    console.log(`Adding rating...`);
     let user = await lwt_users.updateOne({"name": req.params.name}, {
-        $push: {"episodes_ranked": {"ep_id": req.params.episode, "rating": req.body.rating, "datetime": Date.now()}}
+        $push: {
+            "episodes_ranked": {
+                "ep_id": req.params.episode,
+                "rating": req.body.rating,
+                "airdate": req.body.airdate,
+                "season": req.body.season,
+                "number": req.body.number,
+                "datetime": Date.now()
+            }
+        }
     });
     res.json(await user);
 });

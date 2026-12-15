@@ -5,8 +5,8 @@ function Nav() {
     return (
         <>
             <nav>
-                <NavLink to="/ratings/:user" end>Home</NavLink>
-                <NavLink to="/stats/:user" end>Stats</NavLink>
+                <NavLink className="navLink" to="/ratings" end>HOME</NavLink>
+                <NavLink className="navLink" to="/stats" end>STATS</NavLink>
             </nav>
         </>
     );
