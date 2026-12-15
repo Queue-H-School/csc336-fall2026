@@ -1,16 +1,18 @@
 import {useEffect, useState} from 'react'
+import {useNavigate} from "react-router";
 import EpisodeTile from './EpisodeTile.jsx'
 import Header from './Header.jsx'
 import User from "./User.jsx";
 import FilterEpisodes from './FilterEpisodes.jsx'
 
 import '@fontsource-variable/nunito';
-import "./App.css"
+import "../App.css"
 
 
 function App() {
     const [episodes, setEpisodes] = useState([]);
     const [user, setUser] = useState("");
+    const navigate = useNavigate();
 
     useEffect(() => {
         loadEpisodes();
@@ -31,12 +33,14 @@ function App() {
             }
         });
         setUser(await res.json());
+        navigate(`/ratings/${name}`);
     }
 
     async function loadSeasons() {
-        let res = await fetch("/api/lwt-seasons");
+        /* let res = await fetch("/api/lwt-seasons");
         let seasons = await res.json();
-        return (seasons.map(s => `Season ${s.number}`));
+        return (seasons.map(s => `Season ${s.number}`));*/
+        return;
     }
 
     return (

@@ -1,5 +1,5 @@
 function FilterEpisodes({seasons}) {
-    if (!Array.isArray(seasons)) {
+    /* if (!Array.isArray(seasons)) {
         return (
             <>
             </>
@@ -12,7 +12,8 @@ function FilterEpisodes({seasons}) {
                 </menu>
             </>
         );
-    }
+    }*/
+    return (<></>);
 }
 
 export default FilterEpisodes;

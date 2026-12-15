@@ -7,7 +7,7 @@ function EpisodeTile({episode, user}) {
 
     async function saveRating(rating) {
         rating = await rating; // not 100% sure why I have to await this--took me forever to figure out but
-        let u = await fetch(`lwt-users/${user.name}/${episode.ep_id}`, {
+        let u = await fetch(`/api/lwt-users/${user.name}/${episode.ep_id}`, {
             method: "POST",
             body: JSON.stringify({rating: rating}),
             headers: {
