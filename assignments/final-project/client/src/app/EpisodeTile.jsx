@@ -1,9 +1,8 @@
-import {useState, useEffect, useContext} from "react";
 import Rating from './Rating.jsx'
 
 let dateFormat = new Intl.DateTimeFormat('en-GB', {year: 'numeric', month: 'long', day: 'numeric'});
 
-function EpisodeTile({episode, user}) {
+function EpisodeTile({episode, user, filter}) {
 
     async function saveRating(rating) {
         rating = await rating; // not 100% sure why I have to await this--took me forever to figure out but

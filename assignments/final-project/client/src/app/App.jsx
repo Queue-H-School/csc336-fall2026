@@ -11,6 +11,7 @@ import "../App.css"
 function App({userChanged}) {
     const [episodes, setEpisodes] = useState([]);
     const [user, setUser] = useState("");
+    const [filter, setFilter] = useState(0);
 
     useEffect(() => {
         loadEpisodes();
@@ -19,7 +20,12 @@ function App({userChanged}) {
     async function loadEpisodes() {
         let res = await fetch("/api/lwt-episodes");
         let epArr = await res.json();
+
+        if (filter !== 0) {
+            epArr = epArr.filter(e => Number(e.season) === Number(filter));
+        }
         epArr = epArr.sort((a, b) => b.rating - a.rating);
+
         setEpisodes(epArr);
     }
 
@@ -35,18 +41,16 @@ function App({userChanged}) {
         userChanged(name);
     }
 
-    async function loadSeasons() {
-        /* let res = await fetch("/api/lwt-seasons");
-        let seasons = await res.json();
-        return (seasons.map(s => `Season ${s.number}`));*/
-        return;
+    async function saveFilter(filter) {
+        setFilter(filter);
+        await loadEpisodes();
     }
 
     return (
         <>
             <Header/>
             <User submitName={loadUser} isLoggedIn={user !== ""} nameSubmitted={user?.name ?? ""}></User>
-            <FilterEpisodes seasons={loadSeasons()}></FilterEpisodes>
+            <FilterEpisodes submitFilter={saveFilter}></FilterEpisodes>
             <div id="mainContentDiv">
                 {episodes.map(e => (<EpisodeTile episode={e} user={user}></EpisodeTile>))}
             </div>
